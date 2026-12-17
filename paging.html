@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculators | AddressLab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="nav">
+    <a class="logo" href="index.html">AddressLab <small>OS LAB</small></a>
+    <div class="links"><a href="index.html">Home</a><a href="learn.html">Learn</a><a href="simulator.html">Paging Simulator</a><a href="segmentation.html">Segmentation</a><a href="paging.html" class="active">Calculators</a></div>
+  </nav>
+  <section class="section">
+    <span class="eyebrow">Calculators</span>
+    <h2 class="big">Paging</h2>
+    <p class="note">Everything updates as you type. The boxes start with examples from your course question papers.</p>
+  </section>
+
+  <section class="card" style="margin-bottom:16px">
+    <h2>1 · Address bits from pages, page size and frames</h2>
+    <p class="small muted">Use this when the question gives counts, such as "64 pages of 2048 words, 32 frames".</p>
+    <div class="calc">
+      <label>Number of pages<input class="field" id="a_pages" value="64"></label>
+      <label>Page size (words or bytes)<input class="field" id="a_size" value="2048"></label>
+      <label>Number of frames<input class="field" id="a_frames" value="32"></label>
+    </div>
+    <div id="a_out"></div>
+  </section>
+
+  <section class="card" style="margin-bottom:16px">
+    <h2>2 · Page table size</h2>
+    <p class="small muted">Use this when the question gives address bits and memory sizes. Choose "work it out from frame bits" when the entry size is not given.</p>
+    <div class="calc">
+      <label>Virtual address bits<input class="field" id="b_vbits" value="32"></label>
+      <div class="lab">Physical memory (optional)
+        <span class="pair"><input class="field" id="b_phys" aria-label="Physical memory size" value="64"><select class="field" id="b_physUnit" aria-label="Physical memory unit"><option>B</option><option>KB</option><option selected>MB</option><option>GB</option></select></span></div>
+      <div class="lab">Page size
+        <span class="pair"><input class="field" id="b_page" aria-label="Page size" value="4"><select class="field" id="b_pageUnit" aria-label="Page size unit"><option>B</option><option selected>KB</option><option>MB</option><option>GB</option></select></span></div>
+      <div class="lab">Page table entry size
+        <span class="pair"><input class="field" id="b_pte" aria-label="Entry size" value="4"><select class="field" id="b_pteMode" aria-label="Entry size unit"><option value="auto" selected>work it out from frame bits</option><option value="bytes">bytes</option><option value="bits">bits</option></select></span></div>
+    </div>
+    <div id="b_out"></div>
+  </section>
+
+  <section class="card" style="margin-bottom:16px">
+    <h2>3 · Translate a logical address</h2>
+    <p class="small muted">Type the page table as a list of frame numbers, one per page starting at page 0. Use a dash for a page that is not in memory.</p>
+    <div class="calc">
+      <label>Logical address<input class="field" id="c_addr" value="3000"></label>
+      <label>Page size (bytes)<input class="field" id="c_page" value="1024"></label>
+      <label>Page table (frames for pages 0, 1, 2 ...)<input class="field" id="c_table" style="width:220px" value="5,2,7,1"></label>
+    </div>
+    <div id="c_out"></div>
+  </section>
+
+  <section class="card">
+    <h2>4 · Internal fragmentation</h2>
+    <div class="calc">
+      <label>Process size (bytes)<input class="field" id="d_proc" value="2068"></label>
+      <label>Page size (bytes)<input class="field" id="d_page" value="512"></label>
+    </div>
+    <div id="d_out"></div>
+  </section>
+<div class="pager"><a class="btn ghost" href="simulator.html">← Simulator</a></div>
+  <footer>Operating Systems Lab · Paging and Segmentation</footer>
+  <script src="script.js"></script>
+</body>
+</html>

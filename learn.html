@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learn | AddressLab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="nav">
+    <a class="logo" href="index.html">AddressLab <small>OS LAB</small></a>
+    <div class="links"><a href="index.html">Home</a><a href="learn.html" class="active">Learn</a><a href="simulator.html">Paging Simulator</a><a href="segmentation.html">Segmentation</a><a href="paging.html">Calculators</a></div>
+  </nav>
+  <section class="section">
+    <span class="eyebrow">01 · The problem</span>
+    <h2 class="big">Two kinds of address</h2>
+    <div class="grid two">
+      <div class="card">
+        <p>A running program does not know where it sits in memory. The CPU gives it <b>logical addresses</b> (also called virtual addresses), starting from 0. The memory hardware only understands <b>physical addresses</b>.</p>
+        <p>A hardware unit called the <b>MMU</b> (memory management unit) translates every logical address into a physical one while the program runs.</p>
+        <p class="note"><b>Remember:</b> the logical address space is what the program sees. The physical address space is the real memory.</p>
+      </div>
+      <div class="card">
+        <h3>Why translate at all?</h3>
+        <ul class="steps">
+          <li>Many processes can share memory without seeing each other.</li>
+          <li>A process can be placed anywhere in memory.</li>
+          <li>The OS can block addresses a process should not touch.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <span class="eyebrow">02 · Paging</span>
+    <h2 class="big">Cut memory into equal pieces</h2>
+    <div class="card">
+      <p>Logical memory is split into fixed-size <b>pages</b>. Physical memory is split into <b>frames</b> of the same size. A <b>page table</b> says which frame holds each page.</p>
+      <p>Every logical address has two parts:</p>
+      <div class="addr"><span class="hl">Page number (p)</span><span class="hl">Offset (d)</span></div>
+      <p>The page number picks a row in the page table. The offset says how far into the page to go, and it stays the same in the frame.</p>
+      <div class="addr"><span class="hl">Frame number (f)</span><span class="hl">Offset (d)</span></div>
+      <h3>Worked example</h3>
+      <p>Page size 1,024 bytes. Logical address 3,000. Page 2 is stored in frame 7.</p>
+      <ol class="steps">
+        <li>Page number = ⌊3000 ÷ 1024⌋ = 2</li>
+        <li>Offset = 3000 mod 1024 = 952</li>
+        <li>Physical address = 7 × 1024 + 952 = <b>8,120</b></li>
+      </ol>
+      <p>Try it yourself in the <a href="simulator.html" style="color:#93c5fd">Simulator</a>.</p>
+      <p class="note"><b>Internal fragmentation:</b> a process rarely fills its last page exactly. The unused space in that page is wasted.</p>
+    </div>
+  </section>
+
+  
+
+  <section class="section">
+    <span class="eyebrow">03 · Segmentation</span>
+    <h2 class="big">Cut memory by meaning</h2>
+    <div class="card">
+      <p>A program is made of parts of different sizes: code, stack, heap, data. <b>Segmentation</b> gives each part its own segment. A logical address is a pair <b>(segment number s, offset d)</b>.</p>
+      <p>The <b>segment table</b> stores two values per segment: the <b>base</b> (where it starts in memory) and the <b>limit</b> (how long it is).</p>
+      <span class="formula">if d &lt; limit:  physical = base + d      else:  trap (addressing error)</span>
+      <h3>Worked example</h3>
+      <p>Segment 1 has base 5000 and limit 400. Address (1, 100) gives 5000 + 100 = <b>5,100</b>. Address (1, 450) is beyond the limit, so the hardware <b>traps</b> to the OS.</p>
+    </div>
+    <div class="card scroll" style="margin-top:16px">
+      <h3>Paging vs segmentation</h3>
+      <table class="cmp">
+        <thead><tr><th></th><th>Paging</th><th>Segmentation</th></tr></thead>
+        <tbody>
+          <tr><td><b>Unit size</b></td><td>Fixed (page)</td><td>Variable (segment)</td></tr>
+          <tr><td><b>Visible to the programmer?</b></td><td>No</td><td>Yes, segments match program parts</td></tr>
+          <tr><td><b>Address</b></td><td>Page number + offset</td><td>Segment number + offset</td></tr>
+          <tr><td><b>Table holds</b></td><td>Frame number</td><td>Base and limit</td></tr>
+          <tr><td><b>Fragmentation</b></td><td>Internal</td><td>External</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <span class="eyebrow">04 · Speed</span>
+    <h2 class="big">The TLB and effective access time</h2>
+    <div class="card">
+      <p>With paging, each memory access needs two accesses: one to read the page table and one for the data. That halves the speed. The <b>TLB</b> (translation look-aside buffer) is a small, very fast cache of recent page table entries.</p>
+      <ul class="steps">
+        <li><b>TLB hit:</b> the entry is in the TLB, so only one memory access is needed.</li>
+        <li><b>TLB miss:</b> read the page table from memory first, then the data.</li>
+      </ul>
+      <span class="formula">EAT = h × (t + m) + (1 − h) × (t + 2m)      h = hit ratio, t = TLB search time, m = memory access time</span>
+      <h3>Worked example</h3>
+      <p>t = 20 ns, m = 100 ns, h = 80%. Hit = 120 ns, miss = 220 ns. EAT = 0.8 × 120 + 0.2 × 220 = <b>140 ns</b>.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <span class="eyebrow">Cheat sheet</span>
+    <h2 class="big">Formulas to remember</h2>
+    <div class="card scroll">
+      <table class="cmp">
+        <thead><tr><th>You want</th><th>Formula</th></tr></thead>
+        <tbody>
+          <tr><td>Offset bits</td><td>log2(page size)</td></tr>
+          <tr><td>Page number bits</td><td>virtual address bits − offset bits</td></tr>
+          <tr><td>Number of pages</td><td>2^(page number bits) = virtual space ÷ page size</td></tr>
+          <tr><td>Number of frames</td><td>physical memory ÷ page size</td></tr>
+          <tr><td>Frame number bits</td><td>log2(number of frames)</td></tr>
+          <tr><td>Physical address bits</td><td>frame number bits + offset bits</td></tr>
+          <tr><td>Page table size</td><td>number of pages × entry size</td></tr>
+          <tr><td>Internal fragmentation</td><td>pages × page size − process size</td></tr>
+          <tr><td>Physical address (paging)</td><td>frame × page size + offset</td></tr>
+          <tr><td>Physical address (segmentation)</td><td>base + offset, if offset &lt; limit</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+<div class="pager"><a class="btn ghost" href="index.html">← Home</a><a class="btn" href="simulator.html">Simulator →</a></div>
+  <footer>Operating Systems Lab · Paging and Segmentation</footer>
+
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulator | AddressLab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="nav">
+    <a class="logo" href="index.html">AddressLab <small>OS LAB</small></a>
+    <div class="links"><a href="index.html">Home</a><a href="learn.html">Learn</a><a href="simulator.html" class="active">Paging Simulator</a><a href="segmentation.html">Segmentation</a><a href="paging.html">Calculators</a></div>
+  </nav>
+  <section class="section"><span class="eyebrow">Live simulation</span><h2 class="big">Paging simulator</h2>
+<div class="card"><div class="calc">
+<label>Page size (bytes)<input class="field" id="size" value="1024"></label>
+<label>Page table (frame 0–7, - = not in memory)<input class="field" id="table" style="width:220px" value="5,2,7,-,1,0"></label>
+<label>Logical address<input class="field" id="addr" value="3000"></label></div>
+<div class="buttons"><button id="go">Translate</button> <button class="btn ghost" id="reset">Reset TLB</button></div></div></section>
+<div class="grid three">
+<div class="card"><h3>Page table</h3><div id="pt"></div></div>
+<div class="card"><h3>TLB (4 entries, FIFO)</h3><div id="tlb"></div></div>
+<div class="card"><h3>Physical memory</h3><div id="mem"></div></div></div>
+<div class="card" style="margin:16px 0"><h3>Steps</h3><ol class="steps" id="log"></ol><p id="stats" class="note"></p></div>
+<div class="pager"><a class="btn ghost" href="learn.html">← Learn</a><a class="btn" href="paging.html">Calculators →</a></div>
+<footer>Operating Systems Lab · Paging and Segmentation</footer>
+<script src="simulator.js"></script>
+</body>
+</html>

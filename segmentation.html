@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Segmentation | AddressLab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="nav">
+    <a class="logo" href="index.html">AddressLab <small>OS LAB</small></a>
+    <div class="links"><a href="index.html">Home</a><a href="learn.html">Learn</a><a href="simulator.html">Paging Simulator</a><a href="segmentation.html" class="active">Segmentation</a><a href="paging.html">Calculators</a></div>
+  </nav>
+  <section class="section">
+    <span class="eyebrow">Calculator</span>
+    <h2 class="big">Segmentation</h2>
+    <p class="note">Write one segment per line as <b>base, limit</b>. The first line is segment 0, the second is segment 1, and so on. Then write the logical addresses as <b>segment, offset</b>, one per line.</p>
+  </section>
+
+  <section class="card">
+    <div class="presets">
+      <button class="mini" data-preset="isa2">Load ISA-2 question</button>
+      <button class="mini" data-preset="q13">Load review question 13</button>
+      <button class="mini" data-preset="small">Load small example</button>
+    </div>
+    <div class="grid two">
+      <label>Segment table (base, limit)<textarea class="field" id="s_table">2000,715
+5150,25
+220,50
+8250,580</textarea></label>
+      <label>Logical addresses (segment, offset)<textarea class="field" id="s_req">0,222
+1,10
+2,430
+3,400</textarea></label>
+    </div>
+    <h3 style="margin-top:16px">Results</h3>
+    <div id="s_out"></div>
+    <p class="note" style="margin-top:12px"><b>Rule:</b> the offset must be smaller than the limit. If it is not, the hardware raises a trap and the OS stops the access.</p>
+  </section>
+<div class="pager"><a class="btn ghost" href="simulator.html">← Paging Simulator</a><a class="btn" href="paging.html">Calculators →</a></div>
+  <footer>Operating Systems Lab · Paging and Segmentation</footer>
+  <script src="script.js"></script>
+</body>
+</html>

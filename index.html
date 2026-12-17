@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home | AddressLab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="nav">
+    <a class="logo" href="index.html">AddressLab <small>OS LAB</small></a>
+    <div class="links"><a href="index.html" class="active">Home</a><a href="learn.html">Learn</a><a href="simulator.html">Paging Simulator</a><a href="segmentation.html">Segmentation</a><a href="paging.html">Calculators</a></div>
+  </nav>
+  <header class="hero"><div>
+    <span class="tag">Operating Systems · Memory management</span>
+    <h1>Paging and segmentation, made visible</h1>
+    <p>Programs use logical addresses, but memory uses physical ones. See how the CPU turns a logical address into a physical one.</p>
+    <div class="cta">
+      <a class="btn" href="simulator.html">Start the simulation</a>
+      <a class="btn ghost" href="learn.html">Explore concepts</a>
+    </div>
+  </div><div class="card"><div class="strip"><span style="background:#82a12e">P0<br>F5</span><span style="background:#2ca05a">P1<br>F2</span><span class="free"></span><span style="background:#2c64a0">P2<br>F7</span><span class="free"></span><span style="background:#772ba0">P3<br>F1</span></div><p>Each page (P) sits in a frame (F). The frames do not need to be next to each other. Striped areas are free.</p></div></header>
+  <section class="section">
+    <span class="eyebrow">Follow the path</span>
+<h2 class="big">Four short steps</h2>
+<div class="grid four"><a class="card link" href="learn.html"><span class="num">1</span><h3>Learn</h3><p>Pages, frames, page table and TLB.</p></a><a class="card link" href="simulator.html"><span class="num">2</span><h3>Simulate</h3><p>Watch an address get translated step by step.</p></a><a class="card link" href="segmentation.html"><span class="num">3</span><h3>Segmentation</h3><p>Base and limit lookups, with traps.</p></a><a class="card link" href="paging.html"><span class="num">4</span><h3>Calculate</h3><p>Address bits, page table size and fragmentation.</p></a></div>
+</section>
+
+  <footer>Operating Systems Lab · Paging and Segmentation</footer>
+
+</body>
+</html>
